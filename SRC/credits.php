@@ -11,22 +11,27 @@ include 'includes/header.php';
 include 'includes/sidebar.php';
 ?>
 
-<main class="main-content" style="align-items: flex-start; padding-top: 3rem;">
-    <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; text-align: center;">
-        
-        <h1 style="font-size: 2rem; color: var(--primary-color); margin-bottom: 2rem; text-align: left;">
-            <i class="fa-solid fa-circle-info"></i> Crédits
-        </h1>
+<main class="main-content main-content--page">
+    <div class="page-container">
+        <a href="index.php" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Tableau de bord</a>
+        <header class="page-heading">
+            <h1>À propos de StageRadar</h1>
+            <p>SAÉ S2.01 — suivi du cycle de vie des conventions de stage.</p>
+        </header>
 
-        <div style="background: var(--white); padding: 4rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e5e7eb;">
-            <h2 style="color: #dc2626; font-size: 2.5rem; margin-bottom: 1rem;">
-                <i class="fa-solid fa-person-digging"></i> EN COURS DE CRÉATION
-            </h2>
-            <p style="color: #6b7280; font-size: 1.1rem;">
-                La page de présentation de l'équipe de développement et des contributeurs est actuellement en construction.
-            </p>
-        </div>
-
+        <section class="about-panel">
+            <div class="about-copy">
+                <h2>Sources suivies</h2>
+                <p>Le projet rapproche les dépôts Moodle des étapes de convention dans Esup-Stage pour le suivi par le référent.</p>
+                <a class="text-link" href="https://github.com/Clementt24/Stage-Radar" target="_blank" rel="noopener noreferrer">Voir le projet sur GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+            <div class="about-details">
+                <div><span>FORMATION</span><strong>BUT Informatique</strong></div>
+                <div><span>ÉTABLISSEMENT</span><strong>IUT de Villetaneuse</strong></div>
+                <div><span>UNIVERSITÉ</span><strong>Sorbonne Paris Nord</strong></div>
+                <div><span>PLATEFORMES CONCERNÉES</span><strong>Moodle <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Esup-Stage</strong></div>
+            </div>
+        </section>
     </div>
 </main>
 

@@ -11,22 +11,26 @@ include 'includes/header.php';
 include 'includes/sidebar.php';
 ?>
 
-<main class="main-content" style="align-items: flex-start; padding-top: 3rem;">
-    <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; text-align: center;">
-        
-        <h1 style="font-size: 2rem; color: var(--primary-color); margin-bottom: 2rem; text-align: left;">
-            <i class="fa-solid fa-chart-pie"></i> Statistiques de la promotion
-        </h1>
+<main class="main-content main-content--page">
+    <div class="page-container">
+        <a href="index.php" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Tableau de bord</a>
+        <header class="page-heading">
+            <h1>Statistiques</h1>
+            <p>Indicateurs de couverture, délais de validation et durées de stage.</p>
+        </header>
 
-        <div style="background: var(--white); padding: 4rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e5e7eb;">
-            <h2 style="color: #dc2626; font-size: 2.5rem; margin-bottom: 1rem;">
-                <i class="fa-solid fa-person-digging"></i> EN COURS DE CRÉATION
-            </h2>
-            <p style="color: #6b7280; font-size: 1.1rem;">
-                Le module d'analyse et les graphiques de statistiques sont actuellement en développement.
-            </p>
-        </div>
-
+        <section class="work-in-progress">
+            <div class="work-copy">
+                <span class="status-tag"><span></span> En préparation</span>
+                <p>Les indicateurs seront disponibles après l’intégration des données de suivi.</p>
+            </div>
+        </section>
+        <section class="metrics-preview" aria-label="Indicateurs prévus">
+            <article><span>01</span><h3>Couverture</h3><p>Étudiants avec stage et répartition des conventions.</p></article>
+            <article><span>02</span><h3>Délais</h3><p>Temps entre le dépôt, la validation et la signature.</p></article>
+            <article><span>03</span><h3>Semaines</h3><p>Durée et cumul des périodes de stage.</p></article>
+        </section>
+        <p class="page-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Les indicateurs seront calculés lorsque les données de suivi seront intégrées.</p>
     </div>
 </main>
 

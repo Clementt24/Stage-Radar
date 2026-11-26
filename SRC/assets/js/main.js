@@ -2,26 +2,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebar = document.getElementById('sidebar');
     const openMenuBtn = document.getElementById('openMenu');
     const closeMenuBtn = document.getElementById('closeMenu');
-    
-    const modal = document.getElementById('loginModal');
-    const openModalBtns = document.querySelectorAll('.open-modal');
-    const closeModalBtn = document.getElementById('closeModal');
+    const backdrop = document.getElementById('menuBackdrop');
 
-    // Gestion du menu latéral
-    if(openMenuBtn) openMenuBtn.addEventListener('click', () => sidebar.classList.add('active'));
-    if(closeMenuBtn) closeMenuBtn.addEventListener('click', () => sidebar.classList.remove('active'));
+    if (!sidebar || !openMenuBtn || !closeMenuBtn || !backdrop) {
+        return;
+    }
 
-    // Gestion de la modale de connexion
-    openModalBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            sidebar.classList.remove('active'); // Ferme le menu si ouvert
-            modal.classList.add('active');
-        });
-    });
+    const setMenuOpen = (isOpen) => {
+        sidebar.classList.toggle('active', isOpen);
+        sidebar.setAttribute('aria-hidden', String(!isOpen));
+        sidebar.inert = !isOpen;
+        openMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        backdrop.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('menu-open', isOpen);
 
-    // Fermer modale au clic sur le bouton ou à l'extérieur
-    if(closeModalBtn) closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
+        if (isOpen) {
+            closeMenuBtn.focus();
+        } else {
+            openMenuBtn.focus();
+        }
+    };
+
+    openMenuBtn.addEventListener('click', () => setMenuOpen(true));
+    closeMenuBtn.addEventListener('click', () => setMenuOpen(false));
+    backdrop.addEventListener('click', () => setMenuOpen(false));
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && sidebar.classList.contains('active')) {
+            setMenuOpen(false);
+            return;
+        }
+
+        if (event.key === 'Tab' && sidebar.classList.contains('active')) {
+            const focusableElements = sidebar.querySelectorAll('a[href], button:not([disabled])');
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault();
+                firstElement.focus();
+            }
+        }
     });
 });

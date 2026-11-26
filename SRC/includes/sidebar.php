@@ -1,41 +1,50 @@
-<aside class="sidebar" id="sidebar">
+<button class="sidebar-backdrop" id="menuBackdrop" type="button" aria-label="Fermer le menu" aria-hidden="true" tabindex="-1"></button>
+<aside class="sidebar" id="sidebar" role="dialog" aria-modal="true" aria-label="Navigation principale" aria-hidden="true" inert>
     <div class="sidebar-header">
-        <h2>Menu</h2>
-        <button class="close-btn" id="closeMenu"><i class="fa-solid fa-xmark"></i></button>
+        <div>
+            <p class="eyebrow">STAGERADAR</p>
+            <h2>Navigation</h2>
+        </div>
+        <button class="close-btn" id="closeMenu" type="button" aria-label="Fermer le menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
     </div>
 
-    <?php if(!isset($_SESSION['user_id'])): ?>
-        <!-- Menu utilisateur NON connecté -->
-        <button class="btn-primary open-modal" style="width: 100%;">Se connecter</button>
+    <?php $currentPage = basename($_SERVER['PHP_SELF']); ?>
+    <?php if (!isset($_SESSION['user_id'])): ?>
+        <div class="sidebar-section">
+            <p class="menu-category">Découvrir</p>
+            <ul>
+                <li><a href="index.php" <?php echo $currentPage === 'index.php' ? 'aria-current="page"' : ''; ?>><i class="fa-solid fa-house" aria-hidden="true"></i> Accueil</a></li>
+                <li><a href="faq.php" <?php echo $currentPage === 'faq.php' ? 'aria-current="page"' : ''; ?>><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Foire aux questions</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="index.php#connexion" class="btn-primary sidebar-login">Se connecter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
     <?php else: ?>
-        <!-- Menu utilisateur CONNECTÉ -->
-        <div class="menu-category">Général</div>
-        <ul>
-            <li><a href="index.php"><i class="fa-solid fa-house"></i> Accueil</a></li>
-            <li><a href="suivi.php"><i class="fa-solid fa-user-graduate"></i> Suivi Étudiants</a></li>
-            <li><a href="statistiques.php"><i class="fa-solid fa-chart-pie"></i> Statistiques</a></li>
-        </ul>
-
-        <div class="menu-category">À propos</div>
-        <ul>
-            <li><a href="https://github.com/Clementt24/Stage-Radar" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></li>
-            <li><a href="credits.php"><i class="fa-solid fa-circle-info"></i> Crédits</a></li>
-        </ul>
-
-        <div class="menu-category">Administration</div>
-        <ul>
-            <li><a href="#"><i class="fa-solid fa-chart-line"></i> Grafana</a></li>
-            <li><a href="#"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
-            <li><a href="#" target="_blank"><i class="fa-brands fa-discord"></i> Discord</a></li>
-        </ul>
-
-        <div class="menu-category"> Une question ? Consultez notre FAQ </div>
-        <ul>
-          <li> <a href="faq.php"> <i class="fa-solid fa-circle-question"> </i> FAQ  </a></li>
-        </ul> 
-
-        
-        <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e5e7eb;">
-        <a href="logout.php" class="btn-primary" style="display: block; text-align: center; text-decoration: none; background-color: #ef4444;">Déconnexion</a>
+        <div class="sidebar-profile">
+            <span class="profile-mark"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+            <span><strong>Espace référent</strong><small>Session active</small></span>
+        </div>
+        <div class="sidebar-section">
+            <p class="menu-category">Espace de travail</p>
+            <ul>
+                <li><a href="index.php" <?php echo $currentPage === 'index.php' ? 'aria-current="page"' : ''; ?>><i class="fa-solid fa-house" aria-hidden="true"></i> Vue d’ensemble</a></li>
+                <li><a href="suivi.php" <?php echo $currentPage === 'suivi.php' ? 'aria-current="page"' : ''; ?>><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Suivi des étudiants</a></li>
+                <li><a href="statistiques.php" <?php echo $currentPage === 'statistiques.php' ? 'aria-current="page"' : ''; ?>><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Statistiques</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <p class="menu-category">Le projet</p>
+            <ul>
+                <li><a href="faq.php" <?php echo $currentPage === 'faq.php' ? 'aria-current="page"' : ''; ?>><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Foire aux questions</a></li>
+                <li><a href="credits.php" <?php echo $currentPage === 'credits.php' ? 'aria-current="page"' : ''; ?>><i class="fa-regular fa-compass" aria-hidden="true"></i> À propos</a></li>
+                <li><a href="https://github.com/Clementt24/Stage-Radar" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Dépôt GitHub</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-bottom">
+            <a href="logout.php" class="btn-quiet"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Déconnexion</a>
+        </div>
     <?php endif; ?>
 </aside>

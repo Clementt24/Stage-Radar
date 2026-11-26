@@ -11,22 +11,27 @@ include 'includes/header.php';
 include 'includes/sidebar.php';
 ?>
 
-<main class="main-content" style="align-items: flex-start; padding-top: 3rem;">
-    <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; text-align: center;">
-        
-        <h1 style="font-size: 2rem; color: var(--primary-color); margin-bottom: 2rem; text-align: left;">
-            <i class="fa-solid fa-user-graduate"></i> Suivi des Étudiants
-        </h1>
+<main class="main-content main-content--page">
+    <div class="page-container">
+        <a href="index.php" class="back-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Tableau de bord</a>
+        <header class="page-heading">
+            <h1>Suivi des étudiants</h1>
+            <p>Dépôts Moodle et avancement des conventions de stage.</p>
+        </header>
 
-        <div style="background: var(--white); padding: 4rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e5e7eb;">
-            <h2 style="color: #dc2626; font-size: 2.5rem; margin-bottom: 1rem;">
-                <i class="fa-solid fa-person-digging"></i> EN COURS DE CRÉATION
-            </h2>
-            <p style="color: #6b7280; font-size: 1.1rem;">
-                La page de suivi et le tableau de données des étudiants sont actuellement en développement.
-            </p>
-        </div>
-
+        <section class="work-in-progress">
+            <div class="work-copy">
+                <span class="status-tag"><span></span> En préparation</span>
+                <h2>Données de suivi</h2>
+                <p>La vue consolidée présentera la liste de référence des étudiants, leurs dépôts de documents et les étapes de validation de leur convention.</p>
+                <div class="feature-list">
+                    <span><i class="fa-solid fa-check" aria-hidden="true"></i> Dépôts CV et bordereau</span>
+                    <span><i class="fa-solid fa-check" aria-hidden="true"></i> Avancement Esup-Stage</span>
+                    <span><i class="fa-solid fa-check" aria-hidden="true"></i> Repérage des dossiers à compléter</span>
+                </div>
+            </div>
+        </section>
+        <p class="page-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Les données ne sont pas encore disponibles dans cette version du projet.</p>
     </div>
 </main>
 
